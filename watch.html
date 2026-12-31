@@ -24,7 +24,7 @@ input,textarea{font:inherit;width:100%;min-height:50px;padding:.6rem .9rem;borde
 <div id="unpaid"><p>This copy is small and marked PREVIEW. Pay $9 to get the clean film in full size, without the mark. The download button appears on this page within one business day after the payment arrives.</p>
 <a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Pay $9 with PayPal or a card</a>
 <p class="note">Please pay with the email you gave us, or tell us the name on the payment.</p></div>
-<div id="paid" hidden><p>Thank you, your payment arrived. This is the clean film, yours to use.</p><a class="btn" id="get" download>Download the film</a></div>
+<div id="paid" hidden><p id="thanks">Thank you, your payment arrived. This is the clean film, yours to use.</p><a class="btn" id="get" download>Download the film</a></div>
 <div id="sample" hidden><p>This is a sample. On your own page you watch your film, ask for changes, pay $9 and download the clean copy.</p><a class="btn" href="./">Ask for my film</a></div>
 <div id="edit"><h2>Want something changed?</h2>
 <form id="f"><input type="hidden" name="film" id="id"><label>What should we change?<textarea name="changes" required rows="4" maxlength="1500"></textarea></label>
@@ -40,7 +40,7 @@ const $=i=>document.getElementById(i),id=new URLSearchParams(location.search).ge
     const r=await fetch(`films/${id}.json`,{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
     $("title").textContent=d.title;$("who").textContent="Made for "+d.company+".";$("id").value=id;
     $("v").src=`films/${d.clean||id}.mp4`;
-    if(d.clean){$("unpaid").hidden=true;$("paid").hidden=false;$("get").href=`films/${d.clean}.mp4`;$("get").download=d.title+".mp4";$("v").removeAttribute("controlslist")}
+    if(d.clean){$("unpaid").hidden=true;$("paid").hidden=false;if(d.free)$("thanks").textContent="This film is free for you. It is the clean copy, yours to use.";$("get").href=`films/${d.clean}.mp4`;$("get").download=d.title+".mp4";$("v").removeAttribute("controlslist")}
     else $("v").addEventListener("contextmenu",e=>e.preventDefault());
     if(id==="sample"){$("unpaid").hidden=$("edit").hidden=true;$("sample").hidden=false}
     $("page").hidden=false;
