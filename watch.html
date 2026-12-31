@@ -29,7 +29,7 @@ input,textarea{font:inherit;width:100%;min-height:50px;padding:.6rem .9rem;borde
 <div id="edit"><h2>Want something changed?</h2>
 <form id="f"><input type="hidden" name="film" id="id"><label>What should we change?<textarea name="changes" required rows="4" maxlength="1500"></textarea></label>
 <label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label><input class="nick" name="nick" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div><button class="btn">Ask for this change</button><p class="note" id="note" role="status">$1 per request, paid when we agree on the change. If we got your details wrong, the fix is free.</p></div></form></div>
+<div><button class="btn">Ask for this change</button><p class="note" id="note" role="status">$1 per request. We reply first, and once we say yes you <a href="https://www.paypal.com/ncp/payment/9GWDFP6XAEF88">pay the $1 here</a>. If we got your details wrong, the fix is free.</p></div></form></div>
 </div></main></div>
 <script src="send.js"></script>
 <script>
@@ -47,5 +47,5 @@ const $=i=>document.getElementById(i),id=new URLSearchParams(location.search).ge
   }catch{$("none").hidden=false}
 })();
 $("f").addEventListener("submit",e=>{e.preventDefault();const x=new FormData($("f"));
-  sendRequest($("f"),$("note"),"<p><strong>We got it.</strong> We reply by email before we change anything.</p>","Change request "+id,["Film: "+id,"Changes: "+x.get("changes"),"Email: "+x.get("email")])});
+  sendRequest($("f"),$("note"),"<p><strong>We got it.</strong> We reply by email before we change anything. Once we say yes, <a href='https://www.paypal.com/ncp/payment/9GWDFP6XAEF88'>pay the $1 here</a>. If the mistake was ours, you pay nothing.</p>","Change request "+id,["Film: "+id,"Changes: "+x.get("changes"),"Email: "+x.get("email")])});
 </script></body></html>
