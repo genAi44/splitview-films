@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SplitView Films: 3D "how it works" videos with your logo</title>
-<meta name="description" content="Finished 3D videos that show your customers how the thing you fix works, with your logo, phone number and website on them. $9 per film, once.">
+<meta name="description" content="Tell us what your customers ask. We make a short 3D film that explains it, with your logo, phone number and website. See it first, pay $9 if you keep it.">
 <link rel="canonical" href="https://genai44.github.io/splitview-films/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://genai44.github.io/splitview-films/">
-<meta property="og:title" content="3D &quot;how it works&quot; videos with your logo"><meta property="og:description" content="Short 3D films for local service companies. $9 per film, once."><meta property="og:image" content="https://genai44.github.io/splitview-films/poster.jpg">
+<meta property="og:title" content="3D &quot;how it works&quot; videos with your logo"><meta property="og:description" content="Tell us the topic. See your film first, pay $9 if you keep it."><meta property="og:image" content="https://genai44.github.io/splitview-films/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='16' height='32' fill='%232e9be0'/><rect x='16' width='16' height='32' fill='%23ee7a35'/></svg>">
 <link rel="preload" href="plex-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,6 +35,8 @@ input{font:inherit;width:100%;min-height:50px;padding:.5rem .9rem;border:1.5px s
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .card{position:absolute;left:8.33cqw;top:23.15cqw;width:83.33cqw;height:57.4cqw;border-radius:4cqw;background:#fff;text-align:center;line-height:1;overflow:hidden}
 .card>*{position:absolute;left:5.5cqw;right:5.5cqw;white-space:nowrap}
+#ct{position:absolute;top:11.5cqw;left:5cqw;right:5cqw;transform:translateY(-50%);text-align:center;white-space:nowrap;line-height:1.1;font-weight:700;color:#fff;-webkit-text-stroke:.18em #122331;paint-order:stroke fill}
+figure{margin:0}figcaption{text-align:center;font-size:.95rem;font-weight:700;margin-top:1rem}
 #cn{top:14.8cqw;transform:translateY(-50%);font-weight:700;color:#111}#cp{top:28.7cqw;height:13.9cqw;border-radius:2.6cqw;display:grid;place-items:center;font-weight:700}#cs{top:49.5cqw;transform:translateY(-50%);font-weight:700;color:#333}
 
 .watch{background:var(--deep);color:#fff}.watch .w{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:5rem;align-items:center}
@@ -54,60 +56,61 @@ video{width:100%;aspect-ratio:9/16;display:block;border-radius:22px;background:#
 footer{background:var(--deep);color:#d9e6ef;padding-block:2rem}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}footer a{color:#fff}
 @media(max-width:56rem){
 .hero,.watch .w,.films,.buy .w{grid-template-columns:minmax(0,1fr);gap:2.75rem}
-.top{background:linear-gradient(180deg,var(--cool) 0 calc(100% - 19rem),var(--warm) calc(100% - 19rem))}
+.top{background:linear-gradient(180deg,var(--cool) 0 calc(100% - 21rem),var(--warm) calc(100% - 21rem))}
 .shot,.watch video{max-width:19rem;margin:auto;width:100%}header{padding-bottom:1.5rem}nav{gap:1.1rem}.films img{aspect-ratio:1}.watch h2{order:-1}form .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <div class="top"><div class="w">
 <header><a class="logo" href="./"><i></i>SplitView Films</a><nav><a href="#films">Films</a><a href="#price">Price</a></nav></header>
 <main class="hero"><div>
-<h1>Show customers how it works, with your name on it</h1>
-<p class="lead">Short 3D films for local service companies. Type your details and see them on the last scene of the mini-split film.</p>
+<h1>You pick the topic. We make the 3D film.</h1>
+<p class="lead">A short film that shows your customers how it works, with your company on it. You watch it first, and pay $9 only if you want to keep it.</p>
 <form id="f" autocomplete="off">
+<label class="full">What should the film explain?<input id="t" maxlength="60" placeholder="How a water heater works"></label>
 <label class="full">Company name<input id="n" maxlength="40" placeholder="Your Company"></label>
 <label>Phone<input id="p" type="tel" maxlength="24" placeholder="(555) 010-0199"></label>
 <label>Brand color<input id="c" type="color" value="#0b5fa5"></label>
 <label class="full">Website<input id="s" maxlength="40" placeholder="yourcompany.com"></label>
-<div class="full"><a class="btn" id="m" href="mailto:splitviewfilms@gmail.com">Email me a free video preview</a>
+<div class="full"><a class="btn" id="m" href="mailto:splitviewfilms@gmail.com">Ask for my film</a>
 <p class="note">This opens your email app with the details filled in. Nothing you type is saved here.</p></div>
 </form></div>
-<div class="shot"><img src="end.jpg" width="720" height="1280" alt="Last scene of the film: a homeowner and a technician wave under your company card"><div class="card"><div id="cn"></div><div id="cp"></div><div id="cs"></div></div></div>
+<figure><div class="shot"><img src="end.jpg" width="720" height="1280" alt="Last scene of the film: a homeowner and a technician wave under your company card"><div id="ct"></div><div class="card"><div id="cn"></div><div id="cp"></div><div id="cs"></div></div></div><figcaption>A sample scene. Yours is built around your topic.</figcaption></figure>
 </main></div></div>
 
 <section class="watch" id="watch"><div class="w">
 <video controls playsinline preload="metadata" poster="poster.jpg" src="how-ac-works.mp4" aria-label="Sample film: how a mini-split works, 32 seconds, with word captions"></video>
-<div><h2>Watch the whole film: 32 seconds</h2>
+<div><h2>Watch one we made: how a mini-split works</h2>
 <ol><li><time>0:00</time>A fan only moves air. The heat stays in the room.</li><li><time>0:07</time>Cold refrigerant soaks up the heat indoors.</li><li><time>0:12</time>The compressor makes it hotter than the air outside.</li><li><time>0:17</time>The heat escapes, and a valve makes the refrigerant cold again.</li><li><time>0:28</time>Your company, your number: “Give us a call.”</li></ol></div>
 </div></section>
 
-<section id="films"><div class="w"><h2>Pick the film for your trade</h2><div class="films">
-<div><img src="poster.jpg" alt="Cutaway of a mini-split: a homeowner indoors, a technician by the outdoor unit" loading="lazy"><h3>How a mini-split works</h3><p>For heating and cooling companies. 32 seconds.</p><p class="ok">Ready now, $9</p></div>
+<section id="films"><div class="w"><h2>What we are making</h2><div class="films">
+<div><img src="poster.jpg" alt="Cutaway of a mini-split: a homeowner indoors, a technician by the outdoor unit" loading="lazy"><h3>How a mini-split works</h3><p>For heating and cooling companies. 32 seconds.</p><p class="ok">Finished</p></div>
 <div><img src="engine.jpg" alt="Cutaway of an engine cylinder firing while a mechanic covers his ears" loading="lazy"><h3>How a car engine works</h3><p>For auto repair shops.</p><p class="ok">In production</p></div>
-<div class="next"><h3>Your trade next?</h3><p>We are choosing the next films. These are on the list:</p><ul><li>Water heaters, for plumbers</li><li>Solar panels, for installers</li><li>Fillings, for dentists</li><li>Elevators, for service companies</li></ul><a href="mailto:splitviewfilms@gmail.com?subject=Film%20for%20my%20trade&body=My%20trade%3A%20%0AThe%20question%20customers%20ask%20most%3A%20">Tell us which one you need</a></div>
+<div class="next"><h3>What do your customers ask?</h3><p>Things with moving or hidden parts work best:</p><ul><li>How does a water heater work?</li><li>How does a solar panel make power?</li><li>How is a tooth filled?</li><li>How does an elevator go up?</li></ul><a href="#f">Write your own topic</a></div>
 </div></div></section>
 
 <section class="buy" id="price"><div class="w">
 <div><h2>One price per film</h2><p class="price">$9 <small>once, no subscription</small></p>
-<ul><li>Your logo during the film and on the end card</li><li>Your phone number, website and brand color</li><li>Vertical 1080 × 1920 MP4 with English voice and captions</li><li>Use it on your own channels and in ads for as long as you like</li><li>One free change if your number or logo is wrong</li></ul>
-<a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Buy the mini-split film with PayPal</a><p class="note">Cards work too.</p></div>
-<div><h2>How you get it</h2><ol class="steps"><li><strong>See your free preview.</strong> Email us your company name, phone number and website.</li><li><strong>Pay $9</strong> with PayPal or a card, only if you want to use it.</li><li><strong><a href="mailto:splitviewfilms@gmail.com?subject=I%20paid%2C%20here%20is%20my%20logo&body=Company%3A%20%0APhone%3A%20%0AWebsite%3A%20%0AName%20on%20the%20payment%3A%20%0A(Please%20attach%20your%20logo)">Email us your logo</a>.</strong> We send the clean film within one business day.</li><li><strong>Post it</strong> on your website, Facebook, Instagram or TikTok.</li></ol></div>
+<ul><li>A film about the topic you choose</li><li>Your logo during the film and on the end card</li><li>Your phone number, website and brand color</li><li>Vertical 1080 × 1920 MP4 with English voice and captions</li><li>Use it on your own channels and in ads for as long as you like</li><li>One free change if your number or logo is wrong</li></ul>
+<a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Pay $9 with PayPal</a><p class="note">Pay after you have seen your film. Cards work too.</p></div>
+<div><h2>How you get it</h2><ol class="steps"><li><strong>Tell us the topic</strong> and your company details. We reply to say whether we can make it, and when.</li><li><strong>Watch your film.</strong> We send a small copy marked PREVIEW, with your company already on it.</li><li><strong>Pay $9</strong> with PayPal or a card, only if you want to keep it.</li><li><strong>Get the clean film</strong> in full size by email within one business day.</li></ol></div>
 </div></section>
 
 <section><div class="w"><div class="qa"><h2 style="margin-bottom:1rem">Before you ask</h2>
-<details><summary>Will other companies have the same film?</summary><p>Yes, with their own logo. That is why it costs so little.</p></details>
-<details><summary>Does the mini-split film fit central air?</summary><p>The cooling cycle is the same, but the picture shows a wall unit and an outdoor unit. It fits companies that sell mini-splits best.</p></details>
+<details><summary>Will other companies have the same film?</summary><p>We may offer the same topic to other companies, with their own logo and details. That is why it costs so little.</p></details>
 <details><summary>How is it made?</summary><p>The 3D scene is built and animated in our own software, so the parts move the way we set them. The voice is computer generated.</p></details>
-<details><summary>Can you make one about something else?</summary><p>Yes. If it helps your whole trade, it can become the next $9 film. A film made only for you is priced per project, and we agree on the price before any work starts.</p></details>
+<details><summary>Can you make any topic?</summary><p>Not every one. We tell you before we start. Machines, home systems and anything with hidden parts work best.</p></details>
+<details><summary>What if I do not like the film?</summary><p>Then you do not pay, and you do not use it.</p></details>
 </div></div></section>
 <footer><div class="w"><span>SplitView Films</span><a href="mailto:splitviewfilms@gmail.com">splitviewfilms@gmail.com</a></div></footer>
 <script>
 const $=i=>document.getElementById(i),fit=(e,t,max)=>{e.textContent=t;e.style.fontSize=Math.min(max,128/Math.max(t.length,1))+"cqw"};
 function show(){
-  const n=$("n").value.trim(),p=$("p").value.trim(),s=$("s").value.trim(),c=$("c").value;
-  fit($("cn"),n||"Your Company",8.5);fit($("cp"),p||"(555) 010-0199",7.8);fit($("cs"),s||"yourcompany.com",4.6);
+  const t=$("t").value.trim(),n=$("n").value.trim(),p=$("p").value.trim(),s=$("s").value.trim(),c=$("c").value;
+  $("ct").textContent=t||"How a water heater works";$("ct").style.fontSize=Math.min(7,150/$("ct").textContent.length)+"cqw";fit($("cn"),n||"Your Company",8.5);fit($("cp"),p||"(555) 010-0199",7.8);fit($("cs"),s||"yourcompany.com",4.6);
   const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
   $("cp").style.background=c;$("cp").style.color=r*299+g*587+b*114>150000?"#111":"#fff";
-  $("m").href="mailto:splitviewfilms@gmail.com?subject="+encodeURIComponent("Free preview"+(n?" for "+n:""))+"&body="+encodeURIComponent(`Film: How a mini-split works\nCompany: ${n}\nPhone: ${p}\nWebsite: ${s}\nBrand color: ${c}\n\n(Attach your logo if you have it.)`);
+  $("m").href="mailto:splitviewfilms@gmail.com?subject="+encodeURIComponent("Film request"+(n?" from "+n:""))+"&body="+encodeURIComponent(`Topic: ${t}\nCompany: ${n}\nPhone: ${p}\nWebsite: ${s}\nBrand color: ${c}\n\n(Attach your logo if you have it.)`);
 }
 $("f").addEventListener("input",show);$("f").addEventListener("submit",e=>{e.preventDefault();$("m").click()});show();
 </script>
