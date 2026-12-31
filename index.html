@@ -1,55 +1,114 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SplitView Films: 3D "how it works" videos with your logo</title>
-<meta name="description" content="Finished 3D videos that show your customers how the thing you fix works, with your logo, phone number and website on them. $9 each, once.">
-<meta property="og:title" content="3D &quot;how it works&quot; videos with your logo"><meta property="og:image" content="https://genai44.github.io/splitview-films/poster.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='16' height='32' fill='%232e9be0'/><rect x='16' width='16' height='32' fill='%23ee3b26'/></svg>">
+<meta name="description" content="Finished 3D videos that show your customers how the thing you fix works, with your logo, phone number and website on them. $9 per film, once.">
+<link rel="canonical" href="https://genai44.github.io/splitview-films/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://genai44.github.io/splitview-films/">
+<meta property="og:title" content="3D &quot;how it works&quot; videos with your logo"><meta property="og:description" content="Short 3D films for local service companies. $9 per film, once."><meta property="og:image" content="https://genai44.github.io/splitview-films/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='16' height='32' fill='%232e9be0'/><rect x='16' width='16' height='32' fill='%23ee7a35'/></svg>">
+<link rel="preload" href="plex-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#14202b;--mute:#4b5b69;--line:#d5dee6;--bg:#eef4f9;--blue:#0b5fa5;--hot:#d4321f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
-.w{max-width:68rem;margin:auto;padding-inline:1.25rem}
-header .w{display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem}
-nav{display:flex;gap:1.5rem}nav a{padding-block:.6rem}
-.films{padding-block:3.5rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2rem}.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px;display:block}.grid h3{margin:1rem 0 .25rem;font-size:1.2rem}.grid p{margin:0;color:var(--mute)}.grid .ok{color:var(--ink);font-weight:700}.grid ul{color:var(--mute)}
-.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo i{display:inline-block;width:.55em;height:1em;vertical-align:-.12em;background:#2e9be0}.logo i+i{background:var(--hot);margin-right:.5em}
-a{color:var(--blue)}a:focus-visible,video:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1fr minmax(16rem,21rem);gap:4rem;align-items:center;padding-block:1.5rem 4rem}
-h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.07;letter-spacing:-.025em;margin:0 0 1.1rem;text-wrap:balance}
-h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;letter-spacing:-.015em;margin:0 0 1rem;text-wrap:balance}
-.lead{font-size:1.2rem;color:var(--mute);max-width:46ch;margin:0 0 1.75rem}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 1.5rem;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}.btn:hover{background:#084980}
-.note{color:var(--mute);font-size:.95rem;margin:.9rem 0 0}
-video{width:100%;aspect-ratio:9/16;display:block;border-radius:22px;background:#000;box-shadow:0 18px 50px #14202b33}
-.band{background:#fff;border-block:1px solid var(--line);padding-block:3.5rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
-ul,ol{margin:0;padding-inline-start:1.2rem}li{margin-bottom:.6rem}
-.price{font-size:3.25rem;font-weight:800;line-height:1;letter-spacing:-.03em;margin:0 0 1rem}.price small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--mute)}
-.qa{padding-block:3.5rem;max-width:46rem}.qa h3{margin:1.5rem 0 .25rem;font-size:1.1rem}.qa p{margin:0}
-footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--mute);font-size:.95rem}
-@media(max-width:48rem){.hero,.two,.grid{grid-template-columns:1fr;gap:2rem}.grid img{aspect-ratio:1}.hero video{max-width:19rem;margin:auto}}
+@font-face{font-family:Plex;src:url(plex-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(plex-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#122331;--mute:#48596a;--line:#d3dee7;--cool:#dceefa;--warm:#f3a765;--blue:#0b5fa5;--deep:#0c2b40}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:#fff;color:var(--ink);font:1.0625rem/1.6 Plex,system-ui,sans-serif}
+.w{max-width:72rem;margin:auto;padding-inline:1.5rem}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(2.3rem,4.6vw,3.6rem);letter-spacing:-.03em}h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em}h3{font-size:1.25rem}
+p{margin:0}.lead{font-size:1.2rem;color:var(--mute);max-width:42ch;margin-top:1.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5rem 1.5rem;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;transition:background .15s}.btn:hover{background:#084980}
+.note{color:var(--mute);font-size:.95rem;margin-top:.9rem}
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+
+/* The page is cut in two like the films: the cool room on the left, the hot street on the right. */
+.top{background:linear-gradient(90deg,var(--cool) 0 min(50% + 24rem,100% - 12rem),var(--warm) min(50% + 24rem,100% - 12rem));padding:0 0 clamp(3rem,6vw,5rem)}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem 2.5rem}
+.logo{font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem}.logo i{width:1.1em;height:1.1em;border-radius:3px;background:linear-gradient(90deg,#2e9be0 50%,#ee7a35 50%)}
+nav{display:flex;gap:1.75rem}nav a{color:var(--ink);font-weight:700;text-decoration:none;padding-block:.6rem}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:5rem;align-items:center}
+form{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:32rem}
+label{font-weight:700;font-size:.95rem;display:grid;gap:.35rem}.full{grid-column:1/-1}
+input{font:inherit;width:100%;min-height:50px;padding:.5rem .9rem;border:1.5px solid #7f95a6;border-radius:10px;background:#fff;color:var(--ink)}input[type=color]{padding:.35rem;cursor:pointer}
+.shot{container-type:inline-size;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 24px 60px #0c2b4055;background:var(--deep)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card{position:absolute;left:8.33cqw;top:23.15cqw;width:83.33cqw;height:57.4cqw;border-radius:4cqw;background:#fff;text-align:center;line-height:1;overflow:hidden}
+.card>*{position:absolute;left:5.5cqw;right:5.5cqw;white-space:nowrap}
+#cn{top:14.8cqw;transform:translateY(-50%);font-weight:700;color:#111}#cp{top:28.7cqw;height:13.9cqw;border-radius:2.6cqw;display:grid;place-items:center;font-weight:700}#cs{top:49.5cqw;transform:translateY(-50%);font-weight:700;color:#333}
+
+.watch{background:var(--deep);color:#fff}.watch .w{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:5rem;align-items:center}
+video{width:100%;aspect-ratio:9/16;display:block;border-radius:22px;background:#000}
+.watch ol{margin:1.75rem 0 0;padding:0;list-style:none}.watch li{padding:.85rem 0;border-top:1px solid #ffffff2e;display:grid;grid-template-columns:3.5rem 1fr}.watch time{color:var(--warm);font-weight:700}
+
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.25rem}
+.films img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;display:block;margin-bottom:1.1rem}.films p,.films ul{color:var(--mute);margin:.35rem 0 0}.films ul{padding-inline-start:1.2rem;margin-block:.9rem 1.1rem}.films .ok{color:var(--ink);font-weight:700}
+.next{border:1.5px solid var(--line);border-radius:16px;padding:1.75rem;align-self:start}
+
+.buy{background:var(--cool)}.buy .w{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.price{font-size:5rem;font-weight:700;line-height:1;letter-spacing:-.04em;margin:1rem 0 1.25rem}.price small{font-size:1.05rem;font-weight:400;letter-spacing:0;color:var(--mute)}
+.buy ul{margin:0 0 1.75rem;padding-inline-start:1.2rem}.buy ul li{margin-bottom:.5rem}
+.steps{margin:1.5rem 0 0;padding-inline-start:1.4rem}.steps li{margin-bottom:1.1rem;padding-inline-start:.4rem}.steps li::marker{font-weight:700;color:var(--blue)}
+
+.qa{max-width:48rem}.qa details{border-bottom:1px solid var(--line)}.qa summary{font-weight:700;font-size:1.1rem;padding:1.1rem 0;cursor:pointer}.qa details p{padding:0 0 1.25rem;color:var(--mute);max-width:62ch}
+footer{background:var(--deep);color:#d9e6ef;padding-block:2rem}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}footer a{color:#fff}
+@media(max-width:56rem){
+.hero,.watch .w,.films,.buy .w{grid-template-columns:minmax(0,1fr);gap:2.75rem}
+.top{background:linear-gradient(180deg,var(--cool) 0 calc(100% - 19rem),var(--warm) calc(100% - 19rem))}
+.shot,.watch video{max-width:19rem;margin:auto;width:100%}header{padding-bottom:1.5rem}nav{gap:1.1rem}.films img{aspect-ratio:1}.watch h2{order:-1}form .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
-<header><div class="w"><a class="logo" href="./"><i></i><i></i>SplitView Films</a><nav><a href="#films">Films</a><a href="#price">Price</a></nav></div></header>
-<main>
-<div class="w hero"><div>
-<h1>Show customers how it works, with your logo on it</h1>
-<p class="lead">Short 3D videos for local service companies. We add your logo, phone number and website to a finished film, and you post it on your site, Facebook, Instagram or TikTok.</p>
-<a class="btn" href="mailto:splitviewfilms@gmail.com?subject=Free%20preview&body=Company%3A%20%0AFilm%3A%20%0APhone%3A%20%0AWebsite%3A%20%0A(Please%20attach%20your%20logo)">Get a free preview with your logo</a>
-<p class="note">See it with your own logo first. Pay only if you want to use it.</p>
-</div><video controls playsinline preload="metadata" poster="poster.jpg" src="how-ac-works.mp4" aria-label="Sample: how an air conditioner works, 32 seconds, with word captions"></video></div>
-<div class="w films" id="films"><h2>Pick the film for your trade</h2><div class="grid">
+<div class="top"><div class="w">
+<header><a class="logo" href="./"><i></i>SplitView Films</a><nav><a href="#films">Films</a><a href="#price">Price</a></nav></header>
+<main class="hero"><div>
+<h1>Show customers how it works, with your name on it</h1>
+<p class="lead">Short 3D films for local service companies. Type your details and see them on the last scene of the mini-split film.</p>
+<form id="f" autocomplete="off">
+<label class="full">Company name<input id="n" maxlength="40" placeholder="Your Company"></label>
+<label>Phone<input id="p" type="tel" maxlength="24" placeholder="(555) 010-0199"></label>
+<label>Brand color<input id="c" type="color" value="#0b5fa5"></label>
+<label class="full">Website<input id="s" maxlength="40" placeholder="yourcompany.com"></label>
+<div class="full"><a class="btn" id="m" href="mailto:splitviewfilms@gmail.com">Email me a free video preview</a>
+<p class="note">This opens your email app with the details filled in. Nothing you type is saved here.</p></div>
+</form></div>
+<div class="shot"><img src="end.jpg" width="720" height="1280" alt="Last scene of the film: a homeowner and a technician wave under your company card"><div class="card"><div id="cn"></div><div id="cp"></div><div id="cs"></div></div></div>
+</main></div></div>
+
+<section class="watch" id="watch"><div class="w">
+<video controls playsinline preload="metadata" poster="poster.jpg" src="how-ac-works.mp4" aria-label="Sample film: how a mini-split works, 32 seconds, with word captions"></video>
+<div><h2>Watch the whole film: 32 seconds</h2>
+<ol><li><time>0:00</time>A fan only moves air. The heat stays in the room.</li><li><time>0:07</time>Cold refrigerant soaks up the heat indoors.</li><li><time>0:12</time>The compressor makes it hotter than the air outside.</li><li><time>0:17</time>The heat escapes, and a valve makes the refrigerant cold again.</li><li><time>0:28</time>Your company, your number: “Give us a call.”</li></ol></div>
+</div></section>
+
+<section id="films"><div class="w"><h2>Pick the film for your trade</h2><div class="films">
 <div><img src="poster.jpg" alt="Cutaway of a mini-split: a homeowner indoors, a technician by the outdoor unit" loading="lazy"><h3>How a mini-split works</h3><p>For heating and cooling companies. 32 seconds.</p><p class="ok">Ready now, $9</p></div>
 <div><img src="engine.jpg" alt="Cutaway of an engine cylinder firing while a mechanic covers his ears" loading="lazy"><h3>How a car engine works</h3><p>For auto repair shops.</p><p class="ok">In production</p></div>
-<div><h3>Your trade next?</h3><p>We are choosing the next films. These are on the list:</p><ul><li>Water heaters, for plumbers</li><li>Solar panels, for installers</li><li>Fillings, for dentists</li><li>Elevators, for service companies</li></ul><p><a href="mailto:splitviewfilms@gmail.com?subject=Film%20for%20my%20trade&body=My%20trade%3A%20%0AThe%20question%20customers%20ask%20most%3A%20">Tell us which one you need</a></p></div>
-</div></div>
-<div class="band"><div class="w two">
-<div><h2>What the mini-split film explains</h2><ol><li>A fan only moves air. The heat stays in the room.</li><li>Cold refrigerant soaks up the heat indoors.</li><li>The compressor makes it hotter than the air outside.</li><li>The heat escapes, and the valve makes the refrigerant cold again.</li><li>Your company, your number: “Give us a call.”</li></ol></div>
-<div id="price"><h2>Price</h2><p class="price">$9 <small>per film, once, no subscription</small></p><ul><li>Your logo during the video and on the end card</li><li>Your phone number, website and brand color</li><li>Vertical 1080 × 1920 MP4 with English voice and captions</li><li>Use it on your own channels and in ads for as long as you like</li><li>One free change if your number or logo is wrong</li></ul><p style="margin:1.5rem 0 0"><a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Buy the mini-split film with PayPal</a></p><p class="note">Cards work too. After paying, <a href="mailto:splitviewfilms@gmail.com?subject=I%20paid%2C%20here%20is%20my%20logo&body=Company%3A%20%0APhone%3A%20%0AWebsite%3A%20%0AName%20on%20the%20payment%3A%20%0A(Please%20attach%20your%20logo)">email us your logo and details</a>.</p></div>
-</div></div>
-<div class="w qa"><h2>Before you ask</h2>
-<h3>Will other companies have the same video?</h3><p>Yes, with their own logo. That is why it costs so little.</p>
-<h3>How do I pay?</h3><p>You see your free preview first. If you want the video, pay $9 with PayPal or a card, then email us your logo, phone number and website. We send the clean file within one business day.</p>
-<h3>Does the mini-split film fit central air?</h3><p>The cooling cycle is the same, but the picture shows a wall unit and an outdoor unit. It fits companies that sell mini-splits best.</p>
-<h3>How is it made?</h3><p>The 3D scene is built and animated in our own software, so the parts move the way we set them. The voice is computer generated.</p>
-<h3>Can you make one about something else?</h3><p>Yes. If it helps your whole trade, it can become the next $9 film. A film made only for you is priced per project, and we agree on the price before any work starts.</p></div>
-</main><footer><div class="w">SplitView Films · <a href="mailto:splitviewfilms@gmail.com">splitviewfilms@gmail.com</a></div></footer>
+<div class="next"><h3>Your trade next?</h3><p>We are choosing the next films. These are on the list:</p><ul><li>Water heaters, for plumbers</li><li>Solar panels, for installers</li><li>Fillings, for dentists</li><li>Elevators, for service companies</li></ul><a href="mailto:splitviewfilms@gmail.com?subject=Film%20for%20my%20trade&body=My%20trade%3A%20%0AThe%20question%20customers%20ask%20most%3A%20">Tell us which one you need</a></div>
+</div></div></section>
+
+<section class="buy" id="price"><div class="w">
+<div><h2>One price per film</h2><p class="price">$9 <small>once, no subscription</small></p>
+<ul><li>Your logo during the film and on the end card</li><li>Your phone number, website and brand color</li><li>Vertical 1080 × 1920 MP4 with English voice and captions</li><li>Use it on your own channels and in ads for as long as you like</li><li>One free change if your number or logo is wrong</li></ul>
+<a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Buy the mini-split film with PayPal</a><p class="note">Cards work too.</p></div>
+<div><h2>How you get it</h2><ol class="steps"><li><strong>See your free preview.</strong> Email us your company name, phone number and website.</li><li><strong>Pay $9</strong> with PayPal or a card, only if you want to use it.</li><li><strong><a href="mailto:splitviewfilms@gmail.com?subject=I%20paid%2C%20here%20is%20my%20logo&body=Company%3A%20%0APhone%3A%20%0AWebsite%3A%20%0AName%20on%20the%20payment%3A%20%0A(Please%20attach%20your%20logo)">Email us your logo</a>.</strong> We send the clean film within one business day.</li><li><strong>Post it</strong> on your website, Facebook, Instagram or TikTok.</li></ol></div>
+</div></section>
+
+<section><div class="w"><div class="qa"><h2 style="margin-bottom:1rem">Before you ask</h2>
+<details><summary>Will other companies have the same film?</summary><p>Yes, with their own logo. That is why it costs so little.</p></details>
+<details><summary>Does the mini-split film fit central air?</summary><p>The cooling cycle is the same, but the picture shows a wall unit and an outdoor unit. It fits companies that sell mini-splits best.</p></details>
+<details><summary>How is it made?</summary><p>The 3D scene is built and animated in our own software, so the parts move the way we set them. The voice is computer generated.</p></details>
+<details><summary>Can you make one about something else?</summary><p>Yes. If it helps your whole trade, it can become the next $9 film. A film made only for you is priced per project, and we agree on the price before any work starts.</p></details>
+</div></div></section>
+<footer><div class="w"><span>SplitView Films</span><a href="mailto:splitviewfilms@gmail.com">splitviewfilms@gmail.com</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),fit=(e,t,max)=>{e.textContent=t;e.style.fontSize=Math.min(max,128/Math.max(t.length,1))+"cqw"};
+function show(){
+  const n=$("n").value.trim(),p=$("p").value.trim(),s=$("s").value.trim(),c=$("c").value;
+  fit($("cn"),n||"Your Company",8.5);fit($("cp"),p||"(555) 010-0199",7.8);fit($("cs"),s||"yourcompany.com",4.6);
+  const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+  $("cp").style.background=c;$("cp").style.color=r*299+g*587+b*114>150000?"#111":"#fff";
+  $("m").href="mailto:splitviewfilms@gmail.com?subject="+encodeURIComponent("Free preview"+(n?" for "+n:""))+"&body="+encodeURIComponent(`Film: How a mini-split works\nCompany: ${n}\nPhone: ${p}\nWebsite: ${s}\nBrand color: ${c}\n\n(Attach your logo if you have it.)`);
+}
+$("f").addEventListener("input",show);$("f").addEventListener("submit",e=>{e.preventDefault();$("m").click()});show();
+</script>
 </body></html>
