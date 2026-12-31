@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Your film | SplitView Films</title>
+<style>
+@font-face{font-family:Plex;src:url(plex-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(plex-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#dceefa;color:#122331;font:1.0625rem/1.6 Plex,system-ui,sans-serif}
+.w{max-width:64rem;margin:auto;padding:1.1rem 1.5rem 4rem}a{color:#0b5fa5}:focus-visible{outline:3px solid #0b5fa5;outline-offset:3px}
+.logo{font-weight:700;font-size:1.2rem;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;margin-bottom:2rem;min-height:44px}.logo i{width:1.1em;height:1.1em;border-radius:3px;background:linear-gradient(90deg,#2e9be0 50%,#ee7a35 50%)}
+main{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:4rem;align-items:start}
+video{width:100%;aspect-ratio:9/16;display:block;border-radius:22px;background:#0c2b40;box-shadow:0 24px 60px #0c2b4055}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 .75rem;text-wrap:balance}h2{font-size:1.35rem;line-height:1.2;margin:2.5rem 0 .5rem}p{margin:0 0 1.25rem;max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5rem 1.5rem;border:0;border-radius:10px;background:#0b5fa5;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:#084980}.btn:disabled{opacity:.65;cursor:wait}
+form{display:grid;gap:1rem;max-width:32rem}label{font-weight:700;font-size:.95rem;display:grid;gap:.35rem}
+input,textarea{font:inherit;width:100%;min-height:50px;padding:.6rem .9rem;border:1.5px solid #7f95a6;border-radius:10px;background:#fff;color:inherit}
+.nick{position:absolute;left:-9999px}.note{color:#48596a;font-size:.95rem;margin:.75rem 0 0}.bad{color:#a11b0c;font-weight:700}.done{outline:none}[hidden]{display:none!important}
+@media(max-width:50rem){main{grid-template-columns:minmax(0,1fr);gap:2.25rem}video{max-width:19rem;margin:auto}}
+</style></head><body><div class="w">
+<a class="logo" href="./"><i></i>SplitView Films</a>
+<p id="none" hidden>We can't find this film. Check the link in our email, or write to <a href="mailto:splitviewfilms@gmail.com">splitviewfilms@gmail.com</a>.</p>
+<main id="page" hidden>
+<video id="v" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video>
+<div><h1 id="title"></h1><p id="who"></p>
+<div id="unpaid"><p>This copy is small and marked PREVIEW. Pay $9 to get the clean film in full size, without the mark. The download button appears on this page within one business day after the payment arrives.</p>
+<a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Pay $9 with PayPal or a card</a>
+<p class="note">Please pay with the email you gave us, or tell us the name on the payment.</p></div>
+<div id="paid" hidden><p>Thank you, your payment arrived. This is the clean film, yours to use.</p><a class="btn" id="get" download>Download the film</a></div>
+<div id="sample" hidden><p>This is a sample. On your own page you watch your film, ask for changes, pay $9 and download the clean copy.</p><a class="btn" href="./">Ask for my film</a></div>
+<div id="edit"><h2>Want something changed?</h2>
+<form id="f"><input type="hidden" name="film" id="id"><label>What should we change?<textarea name="changes" required rows="4" maxlength="1500"></textarea></label>
+<label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label><input class="nick" name="nick" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div><button class="btn">Ask for this change</button><p class="note" id="note" role="status">$1 per request, paid when we agree on the change. If we got your details wrong, the fix is free.</p></div></form></div>
+</div></main></div>
+<script src="send.js"></script>
+<script>
+const $=i=>document.getElementById(i),id=new URLSearchParams(location.search).get("f")||"";
+(async()=>{
+  try{
+    if(!/^[a-z0-9]{6,40}$/.test(id))throw 0;
+    const r=await fetch(`films/${id}.json`,{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
+    $("title").textContent=d.title;$("who").textContent="Made for "+d.company+".";$("id").value=id;
+    $("v").src=`films/${d.clean||id}.mp4`;
+    if(d.clean){$("unpaid").hidden=true;$("paid").hidden=false;$("get").href=`films/${d.clean}.mp4`;$("get").download=d.title+".mp4";$("v").removeAttribute("controlslist")}
+    else $("v").addEventListener("contextmenu",e=>e.preventDefault());
+    if(id==="sample"){$("unpaid").hidden=$("edit").hidden=true;$("sample").hidden=false}
+    $("page").hidden=false;
+  }catch{$("none").hidden=false}
+})();
+$("f").addEventListener("submit",e=>{e.preventDefault();const x=new FormData($("f"));
+  sendRequest($("f"),$("note"),"<p><strong>We got it.</strong> We reply by email before we change anything.</p>","Change request "+id,["Film: "+id,"Changes: "+x.get("changes"),"Email: "+x.get("email")])});
+</script></body></html>

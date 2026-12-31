@@ -18,6 +18,8 @@ body{margin:0;background:#fff;color:var(--ink);font:1.0625rem/1.6 Plex,system-ui
 a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(2.3rem,4.6vw,3.6rem);letter-spacing:-.03em}h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em}h3{font-size:1.25rem}
 p{margin:0}.lead{font-size:1.2rem;color:var(--mute);max-width:42ch;margin-top:1.25rem}
+input::placeholder{font-weight:400}
+.nick{position:absolute;left:-9999px}.bad{color:#a11b0c;font-weight:700}.done{margin-top:2rem;padding:1.5rem;border-radius:14px;background:#fff;color:#122331;max-width:32rem;outline:none}.done h2{font-size:1.5rem;margin-bottom:.5rem}button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.65;cursor:wait}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5rem 1.5rem;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;transition:background .15s}.btn:hover{background:#084980}
 .note{color:var(--mute);font-size:.95rem;margin-top:.9rem}
 section{padding-block:clamp(3.5rem,8vw,6rem)}
@@ -65,14 +67,16 @@ footer{background:var(--deep);color:#d9e6ef;padding-block:2rem}footer .w{display
 <main class="hero"><div>
 <h1>You pick the topic. We make the 3D film.</h1>
 <p class="lead">A short film that shows your customers how it works, with your company on it. You watch it first, and pay $9 only if you want to keep it.</p>
-<form id="f" autocomplete="off">
-<label class="full">What should the film explain?<input id="t" maxlength="60" placeholder="How a water heater works"></label>
-<label class="full">Company name<input id="n" maxlength="40" placeholder="Your Company"></label>
-<label>Phone<input id="p" type="tel" maxlength="24" placeholder="(555) 010-0199"></label>
-<label>Brand color<input id="c" type="color" value="#0b5fa5"></label>
-<label class="full">Website<input id="s" maxlength="40" placeholder="yourcompany.com"></label>
-<div class="full"><a class="btn" id="m" href="mailto:splitviewfilms@gmail.com">Ask for my film</a>
-<p class="note">This opens your email app with the details filled in. Nothing you type is saved here.</p></div>
+<form id="f">
+<label class="full">What should the film explain?<input id="t" name="topic" required maxlength="60" placeholder="How a water heater works"></label>
+<label class="full">Your email<input id="e" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@yourcompany.com"></label>
+<label class="full">Company name<input id="n" name="company" required maxlength="40" autocomplete="organization" placeholder="Your Company"></label>
+<label>Phone<input id="p" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="(555) 010-0199"></label>
+<label>Brand color<input id="c" name="color" type="color" value="#0b5fa5"></label>
+<label class="full">Website<input id="s" name="website" maxlength="40" placeholder="yourcompany.com"></label>
+<input class="nick" name="nick" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="full"><button class="btn">Ask for my film</button>
+<p class="note" id="note" role="status">Free to ask. We use your details only to make and send your film.</p></div>
 </form></div>
 <figure><div class="shot"><img src="end.jpg" width="720" height="1280" alt="Last scene of the film: a homeowner and a technician wave under your company card"><div id="ct"></div><div class="card"><div id="cn"></div><div id="cp"></div><div id="cs"></div></div></div><figcaption>A sample scene. Yours is built around your topic.</figcaption></figure>
 </main></div></div>
@@ -91,9 +95,9 @@ footer{background:var(--deep);color:#d9e6ef;padding-block:2rem}footer .w{display
 
 <section class="buy" id="price"><div class="w">
 <div><h2>One price per film</h2><p class="price">$9 <small>once, no subscription</small></p>
-<ul><li>A film about the topic you choose</li><li>Your logo during the film and on the end card</li><li>Your phone number, website and brand color</li><li>Vertical 1080 × 1920 MP4 with English voice and captions</li><li>Use it on your own channels and in ads for as long as you like</li><li>One free change if your number or logo is wrong</li></ul>
+<ul><li>A film about the topic you choose</li><li>Your logo during the film and on the end card</li><li>Your phone number, website and brand color</li><li>Vertical 1080 × 1920 MP4 with English voice and captions</li><li>Use it on your own channels and in ads for as long as you like</li><li>We fix our own mistakes free. Other changes are $1 per request</li></ul>
 <a class="btn" href="https://www.paypal.com/ncp/payment/GWTDSKK2C5CM2">Pay $9 with PayPal</a><p class="note">Pay after you have seen your film. Cards work too.</p></div>
-<div><h2>How you get it</h2><ol class="steps"><li><strong>Tell us the topic</strong> and your company details. We reply to say whether we can make it, and when.</li><li><strong>Watch your film.</strong> We send a small copy marked PREVIEW, with your company already on it.</li><li><strong>Pay $9</strong> with PayPal or a card, only if you want to keep it.</li><li><strong>Get the clean film</strong> in full size by email within one business day.</li></ol></div>
+<div><h2>How you get it</h2><ol class="steps"><li><strong>Tell us the topic</strong> and your company details. We reply to say whether we can make it, and when.</li><li><strong>Watch your film.</strong> You get your own page with a copy marked PREVIEW, with your company already on it. <a href="watch.html?f=sample">See a sample page</a>.</li><li><strong>Pay $9</strong> with PayPal or a card, only if you want to keep it.</li><li><strong>Get the clean film</strong> in full size on the same page, within one business day.</li></ol></div>
 </div></section>
 
 <section><div class="w"><div class="qa"><h2 style="margin-bottom:1rem">Before you ask</h2>
@@ -103,6 +107,7 @@ footer{background:var(--deep);color:#d9e6ef;padding-block:2rem}footer .w{display
 <details><summary>What if I do not like the film?</summary><p>Then you do not pay, and you do not use it.</p></details>
 </div></div></section>
 <footer><div class="w"><span>SplitView Films</span><a href="mailto:splitviewfilms@gmail.com">splitviewfilms@gmail.com</a></div></footer>
+<script src="send.js"></script>
 <script>
 const $=i=>document.getElementById(i),fit=(e,t,max)=>{e.textContent=t;e.style.fontSize=Math.min(max,128/Math.max(t.length,1))+"cqw"};
 function show(){
@@ -110,8 +115,10 @@ function show(){
   $("ct").textContent=t||"How a water heater works";$("ct").style.fontSize=Math.min(7,150/$("ct").textContent.length)+"cqw";fit($("cn"),n||"Your Company",8.5);fit($("cp"),p||"(555) 010-0199",7.8);fit($("cs"),s||"yourcompany.com",4.6);
   const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
   $("cp").style.background=c;$("cp").style.color=r*299+g*587+b*114>150000?"#111":"#fff";
-  $("m").href="mailto:splitviewfilms@gmail.com?subject="+encodeURIComponent("Film request"+(n?" from "+n:""))+"&body="+encodeURIComponent(`Topic: ${t}\nCompany: ${n}\nPhone: ${p}\nWebsite: ${s}\nBrand color: ${c}\n\n(Attach your logo if you have it.)`);
 }
-$("f").addEventListener("input",show);$("f").addEventListener("submit",e=>{e.preventDefault();$("m").click()});show();
+$("f").addEventListener("input",show);$("f").addEventListener("submit",e=>{e.preventDefault();
+  sendRequest($("f"),$("note"),"<h2>We got it.</h2><p>We reply by email to say whether we can make your film, and when. Check your spam folder too.</p>",
+    "Film request",["Topic: "+$("t").value,"Company: "+$("n").value,"Phone: "+$("p").value,"Website: "+$("s").value,"Brand color: "+$("c").value,"Email: "+$("e").value]);
+});show();
 </script>
 </body></html>
